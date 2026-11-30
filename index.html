@@ -4,407 +4,730 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kali Academy | آکادمی امنیت سایبری</title>
-
+<title>CyberLab | آکادمی آموزش امنیت سایبری</title>
 <style>
 :root{
- --bg:#080d14;--panel:#111c29;--panel2:#172536;
- --green:#00e5a0;--text:#edf5f5;--muted:#9aabba;
- --border:#263b4b;
+  --bg:#0b0f14;
+  --panel:#111820;
+  --panel2:#17212b;
+  --border:#263440;
+  --text:#e8eef4;
+  --muted:#94a3b2;
+  --green:#35d07f;
+  --green2:#173e2d;
+  --blue:#65a9ff;
+  --yellow:#f4c66a;
+  --red:#ff7777;
 }
-*{box-sizing:border-box;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,sans-serif}
-button,input{font-family:inherit}
-header{
- position:sticky;top:0;z-index:10;background:#0d1722;
- border-bottom:1px solid var(--border);padding:16px 5%;
- display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Tahoma,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.9;
 }
-.logo{font-size:20px;font-weight:bold;color:var(--green)}
-nav{display:flex;gap:8px;flex-wrap:wrap}
-nav a{color:var(--muted);text-decoration:none;padding:9px;font-size:13px}
-nav a:hover{color:var(--green)}
-.container{max-width:1150px;margin:auto;padding:25px 20px}
-.hero{
- padding:65px 20px;text-align:center;
- background:radial-gradient(ellipse at top,#174034,#080d14 70%);
- border-bottom:1px solid var(--border)
+button,input{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.topbar{
+  height:66px;
+  background:#0e141b;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 24px;
+  position:sticky;
+  top:0;
+  z-index:10;
 }
-.hero h1{font-size:35px;color:var(--green);line-height:1.6}
-.hero p{color:var(--muted);line-height:2}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  font-size:19px;
+  font-weight:bold;
+}
+.logo{
+  width:37px;height:37px;
+  border-radius:10px;
+  background:var(--green);
+  color:#07130c;
+  display:grid;
+  place-items:center;
+  font-weight:900;
+  font-size:19px;
+}
+.brand span{color:var(--green)}
+.top-actions{display:flex;align-items:center;gap:12px}
+.top-label{color:var(--muted);font-size:12px}
+.progress-mini{
+  width:115px;height:7px;
+  background:#26323c;border-radius:10px;overflow:hidden;
+}
+.progress-mini div{
+  height:100%;width:0;background:var(--green);
+  transition:.3s;
+}
+.layout{
+  display:grid;
+  grid-template-columns:285px minmax(0,1fr);
+  min-height:calc(100vh - 66px);
+}
+.sidebar{
+  background:#0e141b;
+  border-left:1px solid var(--border);
+  padding:20px 14px;
+  height:calc(100vh - 66px);
+  position:sticky;
+  top:66px;
+  overflow-y:auto;
+}
+.side-title{
+  color:var(--muted);
+  font-size:12px;
+  margin:10px 10px 12px;
+}
+.search-box{position:relative;margin-bottom:20px}
+.search-box input{
+  width:100%;
+  background:#18222c;
+  border:1px solid var(--border);
+  color:var(--text);
+  padding:11px 12px;
+  border-radius:9px;
+  outline:none;
+}
+.search-box input:focus{border-color:var(--green)}
+.course-heading{
+  color:var(--green);
+  font-size:13px;
+  font-weight:bold;
+  padding:10px 10px 5px;
+}
+.lesson-link{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:8px 10px;
+  border-radius:7px;
+  color:#b6c2ce;
+  font-size:13px;
+  cursor:pointer;
+  margin:2px 0;
+}
+.lesson-link:hover{background:#1b2933;color:white}
+.lesson-link.active{
+  background:var(--green2);
+  color:#75f0aa;
+  border-right:3px solid var(--green);
+}
+.lesson-link.done .dot{background:var(--green)}
+.dot{
+  width:7px;height:7px;border-radius:50%;
+  background:#526170;flex-shrink:0;
+}
+.main{min-width:0;padding:34px 5%;max-width:1200px;width:100%;margin:0 auto}
+.breadcrumb{color:var(--muted);font-size:12px;margin-bottom:16px}
+.lesson-tag{
+  display:inline-block;
+  color:var(--green);
+  background:#173527;
+  padding:4px 11px;
+  border-radius:20px;
+  font-size:12px;
+  margin-bottom:12px;
+}
+h1{font-size:30px;line-height:1.5;margin:0 0 12px}
+.subtitle{color:var(--muted);font-size:14px;margin-bottom:28px}
+.content-section{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:22px;
+  margin:17px 0;
+}
+.content-section h2{font-size:18px;margin:0 0 13px}
+.content-section p{color:#c4ced8;font-size:14px;margin:8px 0}
+.concept-list{padding-right:22px;color:#c4ced8;font-size:14px}
+.concept-list li{margin:7px 0}
+.note{
+  border-right:3px solid var(--blue);
+  background:#142335;
+  padding:13px 16px;
+  border-radius:7px;
+  color:#c6dcf4;
+  font-size:13px;
+  margin:15px 0;
+}
+.warning{
+  border-right:3px solid var(--yellow);
+  background:#2b2619;
+  padding:13px 16px;
+  border-radius:7px;
+  color:#f4dfb1;
+  font-size:13px;
+  margin:15px 0;
+}
+.codebox{
+  direction:ltr;
+  text-align:left;
+  background:#080d12;
+  border:1px solid #293944;
+  border-radius:10px;
+  overflow:hidden;
+  margin-top:14px;
+}
+.code-head{
+  display:flex;justify-content:space-between;
+  align-items:center;padding:9px 13px;
+  background:#151f28;color:#a9bac8;font-size:12px;
+}
+.code-head button{
+  border:1px solid #40515e;
+  background:#202d37;color:#dce6ee;
+  border-radius:6px;padding:4px 10px;font-size:11px;
+}
+pre{
+  margin:0;padding:17px;
+  overflow-x:auto;color:#a9e8bf;
+  font:13px/1.9 Consolas,monospace;
+  white-space:pre-wrap;
+}
+.output{
+  display:none;
+  direction:ltr;text-align:left;
+  background:#101b16;color:#a5e7b9;
+  border-top:1px solid #284c36;
+  padding:13px 17px;
+  font:13px/1.8 Consolas,monospace;
+  white-space:pre-wrap;
+}
+.task-box{
+  background:#151f29;border:1px solid #30414e;
+  padding:17px;border-radius:10px;margin-top:15px;
+}
+.task-box h3{font-size:15px;margin:0 0 9px;color:var(--yellow)}
+.task-box p{font-size:13px}
+.answer{
+  display:none;color:#a9e8bf;
+  background:#10271b;padding:12px;
+  border-radius:7px;font-size:13px;margin-top:10px;
+}
 .btn{
- background:var(--green);color:#06120d;border:0;border-radius:8px;
- padding:12px 20px;cursor:pointer;font-weight:bold;text-decoration:none;
- display:inline-block;margin:5px
+  border:0;border-radius:8px;padding:10px 17px;
+  background:var(--green);color:#07150c;
+  font-weight:bold;font-size:13px;
 }
-.btn:hover{filter:brightness(.88)}
-.btn.secondary{background:var(--panel2);color:var(--green);border:1px solid var(--green)}
-.section{margin:35px 0}
-.title{color:var(--green);font-size:22px;margin-bottom:20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
-.card{
- background:var(--panel);border:1px solid var(--border);
- border-radius:12px;padding:20px;transition:.2s
+.btn:hover{filter:brightness(1.1)}
+.btn.secondary{
+  background:#263541;color:#e2eaf0;
+  border:1px solid #3a4a57;
 }
-.card:hover{border-color:var(--green);transform:translateY(-3px)}
-.card h3{color:var(--green);margin-top:5px}
-.card p{color:var(--muted);font-size:14px;line-height:2}
-.stat{font-size:28px;color:var(--green);font-weight:bold;margin:10px 0}
-.search{
- width:100%;padding:14px;background:var(--panel);
- border:1px solid var(--border);border-radius:9px;color:white;
- margin:10px 0 20px;outline:none
-}
-.search:focus{border-color:var(--green)}
-.progress{height:9px;background:#253545;border-radius:10px;overflow:hidden}
-.progress div{height:100%;background:var(--green);width:0;transition:.3s}
-.lesson-list{display:grid;gap:10px}
-.lesson{
- display:flex;align-items:center;justify-content:space-between;
- gap:12px;background:var(--panel);padding:15px;border-radius:9px;
- border:1px solid var(--border);flex-wrap:wrap
-}
-.lesson span{color:var(--muted);font-size:13px}
-.terminal{
- direction:ltr;text-align:left;background:#03080c;
- border:1px solid #176a50;border-radius:12px;padding:20px;
- overflow:auto
-}
-.command{
- display:flex;justify-content:space-between;align-items:center;
- gap:10px;border-bottom:1px solid #20352f;padding:12px 0;flex-wrap:wrap
-}
-code{color:var(--green);font-size:14px}
-.copy{background:#1b342c;color:var(--green);border:0;padding:8px 12px;border-radius:6px;cursor:pointer}
+.btn:disabled{opacity:.35;cursor:not-allowed}
 .quiz-option{
- display:block;width:100%;text-align:right;padding:13px;margin:9px 0;
- background:var(--panel2);color:white;border:1px solid var(--border);
- border-radius:8px;cursor:pointer
+  display:block;width:100%;text-align:right;
+  background:#17222c;border:1px solid #344451;
+  color:var(--text);padding:11px 14px;
+  border-radius:8px;margin:8px 0;font-size:13px;
 }
 .quiz-option:hover{border-color:var(--green)}
-.quiz-option:disabled{opacity:.8;cursor:default}
-#quizResult{color:var(--green);padding:12px}
-footer{
- text-align:center;padding:30px;background:#0d1722;
- border-top:1px solid var(--border);color:var(--muted);line-height:2
+.quiz-option.correct{border-color:var(--green);background:#153323}
+.quiz-option.wrong{border-color:var(--red);background:#351c20}
+.quiz-feedback{font-size:13px;margin-top:12px;min-height:25px}
+.lesson-nav{
+  display:flex;justify-content:space-between;
+  gap:12px;margin:25px 0 10px;
 }
-.hidden{display:none!important}
-.small{font-size:12px;color:var(--muted)}
-@media(max-width:600px){
- header{justify-content:center}
- .hero h1{font-size:25px}
- nav{justify-content:center}
- .container{padding:18px 13px}
+.lesson-nav button{max-width:48%}
+.terminal{
+  direction:ltr;text-align:left;
+  background:#05090d;border:1px solid #344451;
+  border-radius:10px;overflow:hidden;margin-top:14px;
+}
+.terminal-head{
+  padding:9px 13px;background:#18232c;
+  color:#9eafbd;font-size:12px;
+}
+.terminal-body{padding:16px}
+.terminal-body input{
+  width:100%;background:transparent;
+  color:#8ee5a8;border:0;outline:none;
+  direction:ltr;font:14px Consolas,monospace;
+}
+.terminal-output{
+  color:#b1c8b9;font:13px/1.9 Consolas,monospace;
+  white-space:pre-wrap;margin-top:12px;
+}
+.dashboard{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:12px;margin-bottom:22px;
+}
+.stat{
+  background:var(--panel);border:1px solid var(--border);
+  padding:15px;border-radius:10px;
+}
+.stat strong{display:block;font-size:23px;color:var(--green)}
+.stat span{font-size:12px;color:var(--muted)}
+.mobile-menu{display:none}
+.footer{
+  border-top:1px solid var(--border);
+  color:var(--muted);font-size:12px;
+  padding:22px 0;margin-top:35px;
+}
+@media(max-width:850px){
+  .layout{grid-template-columns:1fr}
+  .sidebar{
+    position:fixed;z-index:20;top:66px;right:0;
+    width:285px;transform:translateX(110%);
+    transition:.25s;height:calc(100vh - 66px);
+    box-shadow:-10px 0 30px #0008;
+  }
+  .sidebar.open{transform:translateX(0)}
+  .mobile-menu{display:inline-block}
+  .main{padding:25px 17px}
+  h1{font-size:25px}
+}
+@media(max-width:520px){
+  .topbar{padding:0 12px}
+  .top-label{display:none}
+  .dashboard{grid-template-columns:1fr 1fr}
+  .content-section{padding:16px}
+  .lesson-nav{flex-direction:column}
+  .lesson-nav button{max-width:100%}
 }
 </style>
 </head>
-
 <body>
 
-<header>
- <div class="logo">🐉 KALI ACADEMY</div>
- <nav>
-  <a href="#home">خانه</a>
-  <a href="#dashboard">داشبورد</a>
-  <a href="#courses">دوره‌ها</a>
-  <a href="#tools">ابزارها</a>
-  <a href="#terminal">ترمینال</a>
-  <a href="#quiz">آزمون</a>
- </nav>
+<header class="topbar">
+  <div class="brand">
+    <button class="btn secondary mobile-menu" onclick="toggleMenu()">☰</button>
+    <div class="logo">C</div>
+    Cyber<span>Lab</span>
+  </div>
+  <div class="top-actions">
+    <span class="top-label" id="topProgressText">۰٪ پیشرفت</span>
+    <div class="progress-mini"><div id="topProgressBar"></div></div>
+  </div>
 </header>
 
-<section class="hero" id="home">
- <h1>به دنیای امنیت سایبری خوش آمدید</h1>
- <p>یادگیری لینوکس، شبکه و امنیت سایبری؛ از پایه تا پیشرفته</p>
- <a href="#courses" class="btn">شروع یادگیری ←</a>
- <a href="#dashboard" class="btn secondary">داشبورد من</a>
-</section>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-title">مسیر یادگیری تو</div>
+    <div class="search-box">
+      <input id="searchInput" type="text" placeholder="جست‌وجوی درس..." oninput="renderSidebar()">
+    </div>
+    <div id="lessonMenu"></div>
+    <div class="footer">CyberLab · Learn by understanding</div>
+  </aside>
 
-<main class="container">
-
-<section class="section" id="dashboard">
- <h2 class="title">📊 داشبورد آموزشی</h2>
- <div class="grid">
-  <div class="card">
-   <p>تعداد دوره‌ها</p>
-   <div class="stat">۴</div>
-  </div>
-  <div class="card">
-   <p>درس‌های تکمیل‌شده</p>
-   <div class="stat" id="completedCount">۰</div>
-  </div>
-  <div class="card">
-   <p>درصد پیشرفت</p>
-   <div class="stat" id="percent">۰٪</div>
-  </div>
- </div>
- <div class="card" style="margin-top:15px">
-  <p>پیشرفت کلی یادگیری</p>
-  <div class="progress"><div id="progressBar"></div></div>
-  <p class="small" id="progressText">هنوز درسی تکمیل نشده است.</p>
- </div>
-</section>
-
-<section class="section" id="courses">
- <h2 class="title">📚 کتابخانه آموزشی</h2>
- <input class="search" id="search" placeholder="جست‌وجوی درس، دوره یا موضوع...">
-
- <div class="grid" id="courseGrid">
-  <div class="card searchable">
-   <h3>🐧 کالی لینوکس</h3>
-   <p>آشنایی با محیط، نصب، ترمینال و مدیریت سیستم‌عامل.</p>
-   <button class="btn" onclick="showLessons('linux')">مشاهده درس‌ها</button>
-  </div>
-  <div class="card searchable">
-   <h3>🌐 شبکه</h3>
-   <p>مفاهیم IP، DNS، پورت‌ها و پروتکل‌های شبکه.</p>
-   <button class="btn" onclick="showLessons('network')">مشاهده درس‌ها</button>
-  </div>
-  <div class="card searchable">
-   <h3>🔐 امنیت سایبری</h3>
-   <p>اصول امنیت، آسیب‌پذیری و روش‌های دفاع.</p>
-   <button class="btn" onclick="showLessons('security')">مشاهده درس‌ها</button>
-  </div>
-  <div class="card searchable">
-   <h3>🧪 آزمایشگاه</h3>
-   <p>تمرین عملی در محیط‌های آزمایشی و مجاز.</p>
-   <button class="btn" onclick="showLessons('lab')">مشاهده درس‌ها</button>
-  </div>
- </div>
-</section>
-
-<section class="section hidden" id="lessonArea">
- <h2 class="title" id="lessonTitle">درس‌ها</h2>
- <div class="lesson-list" id="lessonList"></div>
- <button class="btn secondary" onclick="closeLessons()">بازگشت به دوره‌ها</button>
-</section>
-
-<section class="section" id="tools">
- <h2 class="title">🛠️ ابزارهای امنیتی</h2>
- <div class="grid">
-  <div class="card searchable">
-   <h3>Nmap</h3>
-   <p>شناسایی میزبان‌ها و بررسی پورت‌های شبکه در محدوده مجاز.</p>
-  </div>
-  <div class="card searchable">
-   <h3>Wireshark</h3>
-   <p>مشاهده و تحلیل بسته‌های اطلاعاتی شبکه.</p>
-  </div>
-  <div class="card searchable">
-   <h3>Burp Suite</h3>
-   <p>بررسی امنیت برنامه‌های تحت وب در محیط آزمایشگاهی.</p>
-  </div>
-  <div class="card searchable">
-   <h3>Metasploit</h3>
-   <p>چارچوب آزمایش و ارزیابی امنیت سیستم‌ها.</p>
-  </div>
- </div>
-</section>
-
-<section class="section" id="terminal">
- <h2 class="title">⌨️ آزمایشگاه دستورات لینوکس</h2>
- <p class="small">برای آشنایی با دستورات پایه، آن‌ها را کپی و در ترمینال سیستم خود اجرا کن.</p>
- <div class="terminal">
-  <div class="command"><code>whoami</code><button class="copy" onclick="copyText('whoami')">کپی</button></div>
-  <div class="command"><code>pwd</code><button class="copy" onclick="copyText('pwd')">کپی</button></div>
-  <div class="command"><code>ls -la</code><button class="copy" onclick="copyText('ls -la')">کپی</button></div>
-  <div class="command"><code>uname -a</code><button class="copy" onclick="copyText('uname -a')">کپی</button></div>
-  <div class="command"><code>ip addr</code><button class="copy" onclick="copyText('ip addr')">کپی</button></div>
-  <div class="command"><code>sudo apt update</code><button class="copy" onclick="copyText('sudo apt update')">کپی</button></div>
- </div>
-</section>
-
-<section class="section" id="quiz">
- <h2 class="title">🧠 آزمون دانش لینوکس</h2>
- <div class="card">
-  <p id="question">دستور مشاهده مسیر فعلی در لینوکس کدام است؟</p>
-  <div id="options"></div>
-  <div id="quizResult"></div>
-  <button class="btn" id="nextQuiz" onclick="nextQuestion()">سؤال بعدی</button>
- </div>
-</section>
-
-<section class="section" id="about">
- <h2 class="title">درباره آکادمی</h2>
- <div class="card about">
-  <p style="line-height:2.2;color:var(--muted)">
-   آکادمی کالی لینوکس یک پروژه آموزشی برای یادگیری لینوکس،
-   شبکه و امنیت سایبری است. هدف ما یادگیری مفاهیم از پایه،
-   همراه با تمرین و استفاده مسئولانه از ابزارهای امنیتی است.
-  </p>
-  <p class="small">این وب‌سایت آموزشی است و تمرین‌های امنیتی باید فقط روی سیستم‌ها و شبکه‌های دارای مجوز انجام شوند.</p>
- </div>
-</section>
-
-</main>
-
-<footer>
- <strong style="color:var(--green)">🐉 KALI LINUX ACADEMY</strong>
- <p>ساخته شده توسط Radin ❤️</p>
- <p>نسخه آموزشی ۲۰۲۶</p>
-</footer>
+  <main class="main">
+    <div id="lessonContent"></div>
+  </main>
+</div>
 
 <script>
-const lessons={
- linux:[
-  "آشنایی با Kali Linux",
-  "محیط دسکتاپ و ترمینال",
-  "ساختار فایل‌ها و پوشه‌ها",
-  "مدیریت بسته‌ها در لینوکس"
+const lessons = [
+{
+ section:"شروع از صفر",
+ title:"امنیت سایبری چیست؟",
+ level:"مبتدی",
+ intro:"قبل از اینکه سراغ ابزارها و دستورات برویم، باید بفهمیم امنیت سایبری دقیقاً چیست و چه مسئله‌ای را حل می‌کند.",
+ why:"هر ابزار امنیتی برای پاسخ به یک سؤال ساخته شده است. اگر مسئله را نشناسی، استفاده از ابزارها فقط حفظ کردن چند دستور خواهد بود.",
+ concepts:[
+  "امنیت سایبری یعنی محافظت از سیستم‌ها، شبکه‌ها و اطلاعات در برابر دسترسی یا آسیب غیرمجاز.",
+  "محرمانگی (Confidentiality): اطلاعات فقط در دسترس افراد مجاز باشد.",
+  "یکپارچگی (Integrity): اطلاعات بدون اجازه تغییر نکند.",
+  "دسترس‌پذیری (Availability): سرویس‌ها هنگام نیاز قابل استفاده باشند."
  ],
- network:[
-  "آشنایی با IP Address",
-  "مفهوم DNS",
-  "پورت‌ها و پروتکل‌ها",
-  "مدل TCP/IP"
+ code:"Confidentiality = اطلاعات محرمانه بماند\nIntegrity       = اطلاعات دستکاری نشود\nAvailability    = سرویس در دسترس باشد",
+ output:"سه اصل پایه امنیت اطلاعات (CIA Triad)",
+ task:"فرض کن یک نفر رمز عبور حساب دوستت را بدون اجازه تغییر دهد. کدام اصل امنیتی آسیب دیده است؟",
+ answer:"یکپارچگی (Integrity) آسیب دیده، چون اطلاعات حساب بدون اجازه تغییر کرده است.",
+ question:"کدام گزینه به معنی دسترس‌پذیری است؟",
+ options:["اطلاعات مخفی بماند","سرویس هنگام نیاز قابل استفاده باشد","اطلاعات تغییر نکند"],
+ correct:1,
+ explanation:"دسترس‌پذیری یعنی کاربر مجاز بتواند هنگام نیاز از سرویس استفاده کند."
+},
+{
+ section:"شروع از صفر",
+ title:"هکر، متخصص امنیت و تست نفوذ",
+ level:"مبتدی",
+ intro:"کلمه هکر به‌تنهایی به معنی مجرم نیست. تفاوت اصلی در مجوز، هدف و نحوه استفاده از دانش است.",
+ why:"متخصص امنیت باید بتواند هم روش‌های حمله را بشناسد و هم راه جلوگیری از آن‌ها را بفهمد.",
+ concepts:[
+  "White Hat: متخصص امنیتی که با مجوز و برای افزایش امنیت فعالیت می‌کند.",
+  "Black Hat: فردی که از مهارت خود برای دسترسی یا آسیب غیرمجاز استفاده می‌کند.",
+  "Penetration Testing: ارزیابی امنیت با مجوز و محدوده مشخص.",
+  "گزارش‌نویسی بخش مهمی از تست نفوذ است؛ فقط پیدا کردن مشکل کافی نیست."
  ],
- security:[
-  "مفاهیم پایه امنیت",
-  "احراز هویت و رمز عبور",
-  "فایروال چیست؟",
-  "آشنایی با آسیب‌پذیری‌ها"
+ code:"هدف تست نفوذ:\n1. تعیین محدوده و دریافت مجوز\n2. شناسایی سطح حمله\n3. بررسی کنترل‌شده آسیب‌پذیری‌ها\n4. ثبت شواهد\n5. ارائه راهکار اصلاح",
+ output:"نتیجه: ارزیابی امنیتی قابل تکرار و مستند",
+ task:"چرا یک تست نفوذ بدون مجوز، حتی اگر هدف یادگیری باشد، کار درستی نیست؟",
+ answer:"چون ممکن است حریم خصوصی، داده‌ها یا عملکرد سیستم دیگران را نقض کند. تمرین باید روی سیستم خودمان یا محیط دارای مجوز باشد.",
+ question:"مهم‌ترین شرط شروع تست نفوذ چیست؟",
+ options:["داشتن ابزار گران‌قیمت","داشتن مجوز و محدوده مشخص","داشتن اینترنت سریع"],
+ correct:1,
+ explanation:"مجوز و محدوده مشخص، پایه یک ارزیابی امنیتی قانونی و مسئولانه است."
+},
+{
+ section:"شبکه",
+ title:"شبکه کامپیوتری چیست؟",
+ level:"مبتدی",
+ intro:"شبکه مجموعه‌ای از دستگاه‌هاست که برای تبادل اطلاعات به یکدیگر متصل شده‌اند.",
+ why:"بسیاری از مسائل امنیتی در ارتباط میان دستگاه‌ها اتفاق می‌افتند. برای درک آن‌ها باید اول شبکه را بشناسیم.",
+ concepts:[
+  "LAN: شبکه محلی، مثل شبکه خانه یا مدرسه.",
+  "WAN: شبکه گسترده که فاصله‌های جغرافیایی بیشتری را پوشش می‌دهد.",
+  "Router: بسته‌های اطلاعاتی را بین شبکه‌ها هدایت می‌کند.",
+  "Switch: دستگاه‌های یک شبکه محلی را به هم متصل می‌کند.",
+  "Client درخواست می‌فرستد و Server به آن پاسخ می‌دهد."
  ],
- lab:[
-  "آشنایی با محیط آزمایشگاهی",
-  "بررسی سیستم شخصی",
-  "تمرین دستورات پایه",
-  "تحلیل ترافیک آزمایشی"
- ]
-};
-
-let completed=JSON.parse(localStorage.getItem("kaliCompleted")||"[]");
-
-function updateProgress(){
- const total=Object.values(lessons).flat().length;
- const count=completed.length;
- const percent=Math.round(count/total*100);
- document.getElementById("completedCount").textContent=count;
- document.getElementById("percent").textContent=percent+"٪";
- document.getElementById("progressBar").style.width=percent+"%";
- document.getElementById("progressText").textContent=
- count===total?"تبریک! تمام درس‌ها تکمیل شدند.":count+" درس از "+total+" درس تکمیل شده است.";
+ code:"Laptop ──┐\nPhone  ───┼── Switch ── Router ── Internet\nPC     ───┘",
+ output:"چند دستگاه محلی از طریق شبکه به اینترنت متصل شده‌اند.",
+ task:"در یک خانه، موبایل و لپ‌تاپ به یک Wi-Fi متصل‌اند. این شبکه معمولاً LAN است یا WAN؟",
+ answer:"LAN؛ چون دستگاه‌ها در یک شبکه محلی قرار دارند.",
+ question:"وظیفه اصلی Router چیست؟",
+ options:["ذخیره فایل‌ها","هدایت ترافیک بین شبکه‌ها","نمایش صفحات وب"],
+ correct:1,
+ explanation:"Router مسیر عبور بسته‌ها بین شبکه‌های مختلف را انتخاب می‌کند."
+},
+{
+ section:"شبکه",
+ title:"IP Address چیست؟",
+ level:"مبتدی",
+ intro:"آدرس IP برای شناسایی و ارتباط دستگاه‌ها در شبکه استفاده می‌شود.",
+ why:"هنگام بررسی شبکه باید بفهمیم هر دستگاه چه آدرسی دارد و اطلاعات به کجا ارسال می‌شود.",
+ concepts:[
+  "IPv4 از چهار بخش عددی تشکیل شده است.",
+  "نمونه آدرس خصوصی: 192.168.1.10",
+  "آدرس خصوصی معمولاً داخل شبکه محلی استفاده می‌شود.",
+  "آدرس عمومی برای ارتباط شبکه با اینترنت استفاده می‌شود.",
+  "IP به‌تنهایی هویت قطعی یک شخص را مشخص نمی‌کند."
+ ],
+ code:"IPv4 example:\n192.168.1.10\n\nPrivate ranges:\n10.0.0.0 - 10.255.255.255\n172.16.0.0 - 172.31.255.255\n192.168.0.0 - 192.168.255.255",
+ output:"192.168.1.10 یک نمونه آدرس خصوصی IPv4 است.",
+ task:"آدرس 192.168.1.25 در کدام دسته قرار می‌گیرد؟",
+ answer:"آدرس خصوصی IPv4 است؛ چون در محدوده 192.168.0.0/16 قرار دارد.",
+ question:"کدام مورد نمونه آدرس خصوصی است؟",
+ options:["192.168.1.25","8.8.8.8","1.1.1.1"],
+ correct:0,
+ explanation:"محدوده 192.168.0.0/16 برای آدرس‌دهی خصوصی رزرو شده است."
+},
+{
+ section:"شبکه",
+ title:"Port و Protocol",
+ level:"مبتدی",
+ intro:"IP مشخص می‌کند داده به کدام دستگاه برسد؛ Port کمک می‌کند سرویس موردنظر روی آن دستگاه مشخص شود.",
+ why:"در بررسی امنیت شبکه، شناخت سرویس‌های در حال اجرا و پورت‌های مربوط به آن‌ها ضروری است.",
+ concepts:[
+  "Protocol مجموعه قوانینی برای تبادل داده است.",
+  "TCP ارتباطی قابل اعتماد و مبتنی بر اتصال فراهم می‌کند.",
+  "UDP سبک‌تر است و تضمین تحویل مشابه TCP ندارد.",
+  "Port یک شناسه عددی برای سرویس‌های شبکه است.",
+  "پورت 80 معمولاً HTTP و پورت 443 معمولاً HTTPS است."
+ ],
+ code:"Common ports:\n22  -> SSH\n53  -> DNS\n80  -> HTTP\n443 -> HTTPS\n3306 -> MySQL",
+ output:"پورت‌ها به شناسایی سرویس‌های شبکه کمک می‌کنند.",
+ task:"برای ارتباط امن وب معمولاً از کدام پورت پیش‌فرض استفاده می‌شود؟",
+ answer:"443؛ این پورت معمولاً برای HTTPS استفاده می‌شود.",
+ question:"کدام پروتکل معمولاً برای وب امن استفاده می‌شود؟",
+ options:["FTP","HTTPS","Telnet"],
+ correct:1,
+ explanation:"HTTPS ارتباط وب را با استفاده از TLS رمزنگاری می‌کند."
+},
+{
+ section:"لینوکس",
+ title:"لینوکس چیست؟",
+ level:"مبتدی",
+ intro:"لینوکس خانواده‌ای از سیستم‌عامل‌هاست که در سرورها، سیستم‌های شخصی، تجهیزات شبکه و محیط‌های امنیتی استفاده می‌شود.",
+ why:"بخش زیادی از ابزارهای امنیتی و زیرساخت سرورها در محیط لینوکس اجرا می‌شوند.",
+ concepts:[
+  "Kernel هسته سیستم‌عامل است و منابع سخت‌افزاری را مدیریت می‌کند.",
+  "Distribution نسخه‌ای از سیستم‌عامل لینوکس با مجموعه‌ای از ابزارهاست.",
+  "Ubuntu و Debian از توزیع‌های شناخته‌شده هستند.",
+  "Kali Linux برای کارهای امنیتی و آزمایشگاهی طراحی شده است.",
+  "Kali جایگزین یادگیری مبانی لینوکس نیست."
+ ],
+ code:"Linux distributions:\n- Debian\n- Ubuntu\n- Kali Linux\n- Fedora\n- Arch Linux",
+ output:"توزیع‌های مختلف لینوکس برای نیازهای متفاوت ساخته شده‌اند.",
+ task:"چرا بهتر است قبل از یادگیری ابزارهای Kali، دستورات پایه لینوکس را یاد بگیریم؟",
+ answer:"چون ابزارها در محیط لینوکس اجرا می‌شوند و بدون شناخت فایل‌ها، مسیرها، مجوزها و فرایندها درک عملکردشان دشوار است.",
+ question:"Kali Linux بیشتر برای چه حوزه‌ای شناخته می‌شود؟",
+ options:["ویرایش ویدئو","آزمایش امنیت و تست نفوذ","طراحی سه‌بعدی"],
+ correct:1,
+ explanation:"Kali مجموعه‌ای از ابزارهای مرتبط با امنیت و ارزیابی سیستم‌ها دارد."
+},
+{
+ section:"لینوکس",
+ title:"آشنایی با ترمینال",
+ level:"مبتدی",
+ intro:"ترمینال محیطی متنی برای ارتباط با سیستم‌عامل و اجرای دستورهاست.",
+ why:"در لینوکس بسیاری از کارهای مدیریتی و امنیتی با ترمینال انجام می‌شوند.",
+ concepts:[
+  "pwd مسیر پوشه فعلی را نشان می‌دهد.",
+  "ls فایل‌ها و پوشه‌های مسیر فعلی را نمایش می‌دهد.",
+  "cd مسیر فعلی را تغییر می‌دهد.",
+  "whoami نام کاربر فعلی را نشان می‌دهد.",
+  "دستورها را باید با توجه به سطح دسترسی و اثرشان اجرا کرد."
+ ],
+ code:"whoami\npwd\nls -la\nuname -a",
+ output:"نمونه خروجی:\nradin\n/home/radin\nDesktop Documents Downloads\nLinux hostname 6.x x86_64 GNU/Linux",
+ task:"کدام دستور مسیر پوشه فعلی را نشان می‌دهد؟",
+ answer:"pwd",
+ question:"برای دیدن فایل‌های پوشه فعلی از چه دستوری استفاده می‌کنیم؟",
+ options:["ls","pwd","cd"],
+ correct:0,
+ explanation:"دستور ls محتوای یک پوشه را فهرست می‌کند."
+},
+{
+ section:"برنامه‌نویسی",
+ title:"Python و امنیت سایبری",
+ level:"مبتدی",
+ intro:"Python یک زبان برنامه‌نویسی ساده و قدرتمند است که برای خودکارسازی، تحلیل داده و ساخت ابزارهای امنیتی استفاده می‌شود.",
+ why:"برنامه‌نویسی کمک می‌کند عملکرد ابزارها را بفهمیم و در آینده ابزارهای اختصاصی خودمان را بسازیم.",
+ concepts:[
+  "Variable برای نگهداری داده استفاده می‌شود.",
+  "print برای نمایش خروجی است.",
+  "if برای تصمیم‌گیری شرطی استفاده می‌شود.",
+  "loop برای تکرار عملیات به کار می‌رود.",
+  "در امنیت، اسکریپت‌ها می‌توانند کارهای تکراری و مجاز را خودکار کنند."
+ ],
+ code:"name = \"Radin\"\nlevel = \"Beginner\"\n\nif level == \"Beginner\":\n    print(\"Start learning step by step\")\n\nprint(\"Hello\", name)",
+ output:"Start learning step by step\nHello Radin",
+ task:"اگر بخواهیم مقدار متغیر name را نمایش دهیم، از کدام تابع استفاده می‌کنیم؟",
+ answer:"print(name)",
+ question:"کدام گزینه برای تصمیم‌گیری شرطی در Python است؟",
+ options:["for","if","print"],
+ correct:1,
+ explanation:"if برای اجرای کد بر اساس برقرار بودن یک شرط استفاده می‌شود."
+},
+{
+ section:"امنیت وب",
+ title:"وب‌سایت چگونه کار می‌کند؟",
+ level:"مبتدی",
+ intro:"وقتی آدرس یک سایت را وارد می‌کنی، مرورگر و سرور با یکدیگر تبادل اطلاعات انجام می‌دهند.",
+ why:"برای شناخت آسیب‌پذیری‌های وب، باید ابتدا درخواست و پاسخ HTTP را درک کنیم.",
+ concepts:[
+  "Browser درخواست را به سرور ارسال می‌کند.",
+  "Server درخواست را پردازش می‌کند.",
+  "HTTP پروتکل ارتباطی وب است.",
+  "HTML ساختار صفحه را مشخص می‌کند.",
+  "CSS ظاهر صفحه را کنترل می‌کند و JavaScript رفتار تعاملی را می‌سازد."
+ ],
+ code:"Browser  ---> HTTP Request ---> Server\nBrowser  <--- HTTP Response <--- Server\n\nHTML = Structure\nCSS = Style\nJavaScript = Interaction",
+ output:"مرورگر درخواست می‌فرستد و سرور پاسخ برمی‌گرداند.",
+ task:"کدام فناوری مسئول ساختار اصلی صفحه وب است؟",
+ answer:"HTML",
+ question:"کدام مورد برای ایجاد رفتار تعاملی در صفحه استفاده می‌شود؟",
+ options:["HTML","JavaScript","IP"],
+ correct:1,
+ explanation:"JavaScript می‌تواند رفتارهای تعاملی و پویای صفحات وب را پیاده‌سازی کند."
+},
+{
+ section:"آزمایشگاه",
+ title:"اولین آشنایی با Nmap",
+ level:"مبتدی",
+ intro:"Nmap ابزاری برای شناسایی میزبان‌ها و بررسی سرویس‌های شبکه است.",
+ why:"در ارزیابی امنیتی، ابتدا باید محدوده و سیستم‌های مجاز را بشناسیم.",
+ concepts:[
+  "Nmap برای شناسایی میزبان‌ها و سرویس‌ها استفاده می‌شود.",
+  "اسکن باید فقط روی سیستم خودمان یا هدف دارای مجوز انجام شود.",
+  "نتایج اسکن باید تفسیر شوند؛ باز بودن پورت به‌تنهایی به معنی آسیب‌پذیری نیست.",
+  "در محیط واقعی، محدوده و زمان تست باید از قبل مشخص شده باشد."
+ ],
+ code:"nmap -sV 192.168.1.10\n\n# Example only:\n# Scan a device you own or have permission to test.",
+ output:"نمونه خروجی فرضی:\nPORT    STATE SERVICE VERSION\n22/tcp  open  ssh     OpenSSH\n80/tcp  open  http    Apache",
+ task:"چرا مشاهده یک پورت باز به معنی وجود آسیب‌پذیری قطعی نیست؟",
+ answer:"چون پورت باز فقط نشان می‌دهد سرویسی در حال گوش دادن است. برای تشخیص آسیب‌پذیری باید سرویس، نسخه، پیکربندی و شواهد بیشتری بررسی شود.",
+ question:"Nmap عمدتاً برای چه کاری استفاده می‌شود؟",
+ options:["ساخت انیمیشن","شناسایی میزبان‌ها و سرویس‌های شبکه","ویرایش عکس"],
+ correct:1,
+ explanation:"Nmap ابزار شناسایی شبکه و سرویس‌هاست."
 }
-
-function showLessons(type){
- const names={linux:"🐧 آموزش کالی لینوکس",network:"🌐 آموزش شبکه",security:"🔐 آموزش امنیت",lab:"🧪 آزمایشگاه عملی"};
- document.getElementById("lessonTitle").textContent=names[type];
- const list=document.getElementById("lessonList");
- list.innerHTML="";
- lessons[type].forEach((lesson)=>{
-  const done=completed.includes(lesson);
-  const item=document.createElement("div");
-  item.className="lesson";
-  const name=document.createElement("strong");
-  name.textContent=lesson;
-  const button=document.createElement("button");
-  button.className="btn";
-  button.textContent=done?"✓ تکمیل شده":"علامت‌گذاری به‌عنوان تکمیل";
-  button.disabled=done;
-  button.onclick=()=>{
-   completed.push(lesson);
-   localStorage.setItem("kaliCompleted",JSON.stringify(completed));
-   showLessons(type);
-   updateProgress();
-  };
-  item.append(name,button);
-  list.appendChild(item);
- });
- document.getElementById("lessonArea").classList.remove("hidden");
- document.getElementById("lessonArea").scrollIntoView();
-}
-function closeLessons(){
- document.getElementById("lessonArea").classList.add("hidden");
- document.getElementById("courses").scrollIntoView();
-}
-function copyText(text){
- if(navigator.clipboard && window.isSecureContext){
-  navigator.clipboard.writeText(text).then(()=>alert("دستور کپی شد: "+text))
-  .catch(()=>fallbackCopy(text));
- }else fallbackCopy(text);
-}
-function fallbackCopy(text){
- const area=document.createElement("textarea");
- area.value=text;
- document.body.appendChild(area);
- area.select();
- try{document.execCommand("copy");alert("دستور کپی شد: "+text)}
- catch(e){alert("کپی خودکار انجام نشد: "+text)}
- area.remove();
-}
-
-document.getElementById("search").addEventListener("input",function(){
- const query=this.value.trim().toLowerCase();
- document.querySelectorAll(".searchable").forEach(card=>{
-  card.classList.toggle("hidden",!card.textContent.toLowerCase().includes(query));
- });
-});
-
-const questions=[
- {q:"دستور مشاهده مسیر فعلی در لینوکس چیست؟",a:["ls","pwd","whoami","cd"],correct:1},
- {q:"برای نمایش فایل‌های یک پوشه از چه دستوری استفاده می‌کنیم؟",a:["ls","pwd","mkdir","clear"],correct:0},
- {q:"کدام ابزار برای تحلیل ترافیک شبکه استفاده می‌شود؟",a:["Nmap","Wireshark","Burp Suite","Git"],correct:1},
- {q:"DNS چه کاری انجام می‌دهد؟",a:["مدیریت فایل","ترجمه نام دامنه به IP","خاموش کردن سیستم","ساخت پوشه"],correct:1},
- {q:"برای مشاهده نام کاربر فعلی چه دستوری داریم؟",a:["whoami","pwd","ip addr","uname"],correct:0}
 ];
 
-let qIndex=0,score=0,answered=false;
+let current = 0;
+let completed = JSON.parse(localStorage.getItem("cyberlab_done") || "[]");
+let quizAnswered = false;
 
-function renderQuestion(){
- const q=questions[qIndex];
- document.getElementById("question").textContent=(qIndex+1)+". "+q.q;
- document.getElementById("quizResult").textContent="";
- document.getElementById("nextQuiz").textContent=qIndex===questions.length-1?"مشاهده نتیجه":"سؤال بعدی";
- const options=document.getElementById("options");
- options.innerHTML="";
- answered=false;
- q.a.forEach((answer,i)=>{
-  const btn=document.createElement("button");
-  btn.className="quiz-option";
-  btn.textContent=answer;
-  btn.onclick=()=>checkAnswer(i,btn);
-  options.appendChild(btn);
- });
-}
-function checkAnswer(i,btn){
- if(answered)return;
- answered=true;
- const q=questions[qIndex];
- const buttons=document.querySelectorAll(".quiz-option");
- buttons.forEach((b,index)=>{
-  b.disabled=true;
-  if(index===q.correct)b.style.borderColor="#00e5a0";
- });
- if(i===q.correct){
-  score++;
-  document.getElementById("quizResult").textContent="آفرین! پاسخ درست بود.";
- }else{
-  document.getElementById("quizResult").textContent="پاسخ درست: "+q.a[q.correct];
- }
-}
-function nextQuestion(){
- if(!answered){
-  document.getElementById("quizResult").textContent="ابتدا یک پاسخ انتخاب کن.";
-  return;
- }
- if(qIndex===questions.length-1){
-  document.getElementById("question").textContent="آزمون تمام شد!";
-  document.getElementById("options").innerHTML="";
-  document.getElementById("quizResult").textContent="امتیاز شما: "+score+" از "+questions.length;
-  document.getElementById("nextQuiz").textContent="شروع دوباره";
-  document.getElementById("nextQuiz").onclick=()=>{
-   qIndex=0;score=0;
-   document.getElementById("nextQuiz").onclick=nextQuestion;
-   renderQuestion();
-  };
- }else{
-  qIndex++;
-  renderQuestion();
- }
+function toggleMenu(){
+  document.getElementById("sidebar").classList.toggle("open");
 }
 
-updateProgress();
-renderQuestion();
+function updateProgress(){
+  const percent = Math.round(completed.length / lessons.length * 100);
+  document.getElementById("topProgressText").textContent = percent + "٪ پیشرفت";
+  document.getElementById("topProgressBar").style.width = percent + "%";
+}
+
+function renderSidebar(){
+  const menu = document.getElementById("lessonMenu");
+  const search = document.getElementById("searchInput").value.trim().toLowerCase();
+  let html = "";
+  let lastSection = "";
+
+  lessons.forEach((lesson,index)=>{
+    if(!lesson.title.toLowerCase().includes(search) &&
+       !lesson.section.toLowerCase().includes(search)) return;
+
+    if(lastSection !== lesson.section){
+      html += `<div class="course-heading">${lesson.section}</div>`;
+      lastSection = lesson.section;
+    }
+
+    const isDone = completed.includes(index);
+    html += `
+      <div class="lesson-link ${current===index?"active":""} ${isDone?"done":""}"
+           onclick="openLesson(${index})">
+        <span class="dot"></span>
+        <span>${lesson.title}</span>
+        ${isDone?'<span style="margin-right:auto;color:#35d07f">✓</span>':""}
+      </div>`;
+  });
+
+  menu.innerHTML = html || '<p class="side-title">درسی پیدا نشد.</p>';
+  updateProgress();
+}
+
+function openLesson(index){
+  current = index;
+  quizAnswered = false;
+  renderSidebar();
+  renderLesson();
+  document.getElementById("sidebar").classList.remove("open");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function renderLesson(){
+  const lesson = lessons[current];
+  const done = completed.includes(current);
+
+  document.getElementById("lessonContent").innerHTML = `
+    <div class="breadcrumb">CyberLab / ${lesson.section} / ${lesson.title}</div>
+    <span class="lesson-tag">${lesson.level}</span>
+    <h1>${lesson.title}</h1>
+    <div class="subtitle">${lesson.intro}</div>
+
+    <div class="dashboard">
+      <div class="stat"><strong>${current+1}</strong><span>درس فعلی</span></div>
+      <div class="stat"><strong>${lessons.length}</strong><span>کل درس‌ها</span></div>
+      <div class="stat"><strong>${completed.length}</strong><span>درس تکمیل‌شده</span></div>
+    </div>
+
+    <section class="content-section">
+      <h2>این درس چرا مهم است؟</h2>
+      <p>${lesson.why}</p>
+    </section>
+
+    <section class="content-section">
+      <h2>مفاهیم اصلی</h2>
+      <ul class="concept-list">
+        ${lesson.concepts.map(x=>`<li>${x}</li>`).join("")}
+      </ul>
+      <div class="note">نکته آموزشی: قبل از رفتن به درس بعدی، سعی کن مفهوم هر مورد را با زبان خودت توضیح بدهی.</div>
+    </section>
+
+    <section class="content-section">
+      <h2>مثال و بررسی</h2>
+      <p>نمونه زیر را بخوان و سعی کن بفهمی هر خط چه کاری انجام می‌دهد.</p>
+      <div class="codebox">
+        <div class="code-head">
+          <span>Example</span>
+          <button onclick="copyExample()">کپی مثال</button>
+        </div>
+        <pre id="exampleCode"></pre>
+        <div class="output" id="exampleOutput">${lesson.output}</div>
+      </div>
+      <button class="btn" style="margin-top:12px" onclick="showOutput()">نمایش نتیجه مثال</button>
+    </section>
+
+    <section class="content-section">
+      <h2>تمرین این درس</h2>
+      <div class="task-box">
+        <h3>چالش کوچک</h3>
+        <p>${lesson.task}</p>
+        <button class="btn secondary" onclick="revealAnswer()">مشاهده پاسخ و توضیح</button>
+        <div class="answer" id="taskAnswer">${lesson.answer}</div>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <h2>آزمون کوتاه</h2>
+      <p>${lesson.question}</p>
+      <div id="quizOptions">
+        ${lesson.options.map((option,i)=>`
+          <button class="quiz-option" onclick="checkAnswer(${i})">${option}</button>
+        `).join("")}
+      </div>
+      <div class="quiz-feedback" id="quizFeedback"></div>
+    </section>
+
+    <div class="lesson-nav">
+      <button class="btn secondary" onclick="openLesson(${Math.max(0,current-1)})" ${current===0?"disabled":""}>درس قبلی</button>
+      <button class="btn" onclick="completeLesson()">${done?"✓ این درس تکمیل شده":"علامت‌گذاری به‌عنوان تکمیل‌شده"}</button>
+      <button class="btn secondary" onclick="openLesson(${Math.min(lessons.length-1,current+1)})" ${current===lessons.length-1?"disabled":""}>درس بعدی ←</button>
+    </div>
+
+    <div class="footer">
+      CyberLab یک محیط آموزشی برای یادگیری مسئولانه امنیت سایبری است.
+      تمام آزمایش‌های عملی باید روی سیستم خودت یا محیط دارای مجوز انجام شوند.
+    </div>
+  `;
+
+  document.getElementById("exampleCode").textContent = lesson.code;
+}
+
+function showOutput(){
+  document.getElementById("exampleOutput").style.display = "block";
+}
+
+function copyExample(){
+  const text = lessons[current].code;
+  navigator.clipboard.writeText(text)
+    .then(()=>alert("مثال کپی شد."))
+    .catch(()=>alert("امکان کپی خودکار وجود نداشت."));
+}
+
+function revealAnswer(){
+  document.getElementById("taskAnswer").style.display = "block";
+}
+
+function checkAnswer(selected){
+  if(quizAnswered) return;
+  quizAnswered = true;
+
+  const lesson = lessons[current];
+  const buttons = document.querySelectorAll(".quiz-option");
+  buttons[lesson.correct].classList.add("correct");
+
+  if(selected === lesson.correct){
+    document.getElementById("quizFeedback").innerHTML =
+      '<span style="color:#65e89a">آفرین! پاسخ درست است.</span><br>'+lesson.explanation;
+  }else{
+    buttons[selected].classList.add("wrong");
+    document.getElementById("quizFeedback").innerHTML =
+      '<span style="color:#ff8c8c">این پاسخ درست نیست.</span><br>'+lesson.explanation;
+  }
+}
+
+function completeLesson(){
+  if(!completed.includes(current)){
+    completed.push(current);
+    localStorage.setItem("cyberlab_done",JSON.stringify(completed));
+  }
+  renderSidebar();
+  renderLesson();
+}
+
+function init(){
+  renderSidebar();
+  renderLesson();
+}
+
+init();
 </script>
-
 </body>
 </html>
