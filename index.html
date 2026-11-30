@@ -4,132 +4,406 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>آکادمی کالی لینوکس</title>
+<title>Kali Academy | آکادمی امنیت سایبری</title>
 
 <style>
+:root{
+ --bg:#080d14;--panel:#111c29;--panel2:#172536;
+ --green:#00e5a0;--text:#edf5f5;--muted:#9aabba;
+ --border:#263b4b;
+}
 *{box-sizing:border-box;scroll-behavior:smooth}
-body{margin:0;background:#080d14;color:#e8f0f5;font-family:Tahoma,sans-serif}
-header{background:#101a25;padding:22px 8%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;border-bottom:1px solid #00e5a0}
-.logo{color:#00e5a0;font-size:23px;font-weight:bold}
-nav a{color:white;text-decoration:none;margin:10px;font-size:14px}
-nav a:hover{color:#00e5a0}
-.hero{text-align:center;padding:85px 20px;background:radial-gradient(circle at center,#15352e,#080d14 70%)}
-.hero h1{font-size:36px;color:#00e5a0}
-.hero p{line-height:2;color:#bdc9d6}
-.btn{display:inline-block;background:#00e5a0;color:#06120e;padding:14px 25px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:15px}
-section{padding:45px 7%}
-h2{text-align:center;color:#00e5a0;margin-bottom:30px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-.card{background:#111e2b;border:1px solid #263d4c;border-radius:12px;padding:24px;transition:.3s}
-.card:hover{transform:translateY(-5px);border-color:#00e5a0}
-.card h3{color:#00e5a0}
-.card p{color:#bdc9d6;line-height:2;font-size:14px}
-.terminal{background:#050a0e;border:1px solid #00e5a0;border-radius:12px;padding:22px;max-width:750px;margin:auto;direction:ltr;text-align:left}
-.terminal code{color:#00e5a0;display:block;padding:12px 0;overflow-wrap:anywhere}
-.copy{background:#00e5a0;border:0;padding:9px 16px;border-radius:6px;cursor:pointer}
-.about{text-align:center;line-height:2.2;color:#bdc9d6;max-width:800px;margin:auto}
-footer{text-align:center;background:#101a25;padding:30px;color:#9aabba;border-top:1px solid #263d4c}
-@media(max-width:600px){header{justify-content:center;gap:15px}.hero h1{font-size:27px}nav{text-align:center}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,sans-serif}
+button,input{font-family:inherit}
+header{
+ position:sticky;top:0;z-index:10;background:#0d1722;
+ border-bottom:1px solid var(--border);padding:16px 5%;
+ display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap
+}
+.logo{font-size:20px;font-weight:bold;color:var(--green)}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav a{color:var(--muted);text-decoration:none;padding:9px;font-size:13px}
+nav a:hover{color:var(--green)}
+.container{max-width:1150px;margin:auto;padding:25px 20px}
+.hero{
+ padding:65px 20px;text-align:center;
+ background:radial-gradient(ellipse at top,#174034,#080d14 70%);
+ border-bottom:1px solid var(--border)
+}
+.hero h1{font-size:35px;color:var(--green);line-height:1.6}
+.hero p{color:var(--muted);line-height:2}
+.btn{
+ background:var(--green);color:#06120d;border:0;border-radius:8px;
+ padding:12px 20px;cursor:pointer;font-weight:bold;text-decoration:none;
+ display:inline-block;margin:5px
+}
+.btn:hover{filter:brightness(.88)}
+.btn.secondary{background:var(--panel2);color:var(--green);border:1px solid var(--green)}
+.section{margin:35px 0}
+.title{color:var(--green);font-size:22px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.card{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:12px;padding:20px;transition:.2s
+}
+.card:hover{border-color:var(--green);transform:translateY(-3px)}
+.card h3{color:var(--green);margin-top:5px}
+.card p{color:var(--muted);font-size:14px;line-height:2}
+.stat{font-size:28px;color:var(--green);font-weight:bold;margin:10px 0}
+.search{
+ width:100%;padding:14px;background:var(--panel);
+ border:1px solid var(--border);border-radius:9px;color:white;
+ margin:10px 0 20px;outline:none
+}
+.search:focus{border-color:var(--green)}
+.progress{height:9px;background:#253545;border-radius:10px;overflow:hidden}
+.progress div{height:100%;background:var(--green);width:0;transition:.3s}
+.lesson-list{display:grid;gap:10px}
+.lesson{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:12px;background:var(--panel);padding:15px;border-radius:9px;
+ border:1px solid var(--border);flex-wrap:wrap
+}
+.lesson span{color:var(--muted);font-size:13px}
+.terminal{
+ direction:ltr;text-align:left;background:#03080c;
+ border:1px solid #176a50;border-radius:12px;padding:20px;
+ overflow:auto
+}
+.command{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:10px;border-bottom:1px solid #20352f;padding:12px 0;flex-wrap:wrap
+}
+code{color:var(--green);font-size:14px}
+.copy{background:#1b342c;color:var(--green);border:0;padding:8px 12px;border-radius:6px;cursor:pointer}
+.quiz-option{
+ display:block;width:100%;text-align:right;padding:13px;margin:9px 0;
+ background:var(--panel2);color:white;border:1px solid var(--border);
+ border-radius:8px;cursor:pointer
+}
+.quiz-option:hover{border-color:var(--green)}
+.quiz-option:disabled{opacity:.8;cursor:default}
+#quizResult{color:var(--green);padding:12px}
+footer{
+ text-align:center;padding:30px;background:#0d1722;
+ border-top:1px solid var(--border);color:var(--muted);line-height:2
+}
+.hidden{display:none!important}
+.small{font-size:12px;color:var(--muted)}
+@media(max-width:600px){
+ header{justify-content:center}
+ .hero h1{font-size:25px}
+ nav{justify-content:center}
+ .container{padding:18px 13px}
+}
 </style>
 </head>
 
 <body>
 
 <header>
-<div class="logo">🐉 آکادمی کالی لینوکس</div>
-<nav>
-<a href="#">خانه</a>
-<a href="#courses">آموزش‌ها</a>
-<a href="#tools">ابزارها</a>
-<a href="#terminal">ترمینال</a>
-<a href="#about">درباره ما</a>
-</nav>
+ <div class="logo">🐉 KALI ACADEMY</div>
+ <nav>
+  <a href="#home">خانه</a>
+  <a href="#dashboard">داشبورد</a>
+  <a href="#courses">دوره‌ها</a>
+  <a href="#tools">ابزارها</a>
+  <a href="#terminal">ترمینال</a>
+  <a href="#quiz">آزمون</a>
+ </nav>
 </header>
 
-<div class="hero">
-<h1>به دنیای امنیت سایبری خوش آمدید</h1>
-<p>از یادگیری لینوکس تا شناخت شبکه و امنیت سایبری<br>
-مسیر یادگیری خودت را از اینجا شروع کن.</p>
-<a class="btn" href="#courses">شروع یادگیری ←</a>
-</div>
-
-<section id="courses">
-<h2>مسیرهای آموزشی</h2>
-<div class="grid">
-<div class="card">
-<h3>🐧 کالی لینوکس</h3>
-<p>آشنایی با سیستم‌عامل Kali Linux، محیط کار و دستورات پایه.</p>
-</div>
-<div class="card">
-<h3>🌐 شبکه</h3>
-<p>یادگیری IP، DNS، پورت‌ها و مفاهیم ارتباطات شبکه.</p>
-</div>
-<div class="card">
-<h3>🔐 امنیت سایبری</h3>
-<p>شناخت آسیب‌پذیری‌ها، اصول دفاع و امنیت سیستم‌ها.</p>
-</div>
-<div class="card">
-<h3>🧪 آزمایشگاه عملی</h3>
-<p>تمرین ابزارها در محیط‌های آزمایشی و مجاز.</p>
-</div>
-</div>
+<section class="hero" id="home">
+ <h1>به دنیای امنیت سایبری خوش آمدید</h1>
+ <p>یادگیری لینوکس، شبکه و امنیت سایبری؛ از پایه تا پیشرفته</p>
+ <a href="#courses" class="btn">شروع یادگیری ←</a>
+ <a href="#dashboard" class="btn secondary">داشبورد من</a>
 </section>
 
-<section id="tools">
-<h2>ابزارهای معروف امنیتی</h2>
-<div class="grid">
-<div class="card">
-<h3>Nmap</h3>
-<p>ابزاری برای شناسایی میزبان‌ها و بررسی پورت‌های شبکه.</p>
-</div>
-<div class="card">
-<h3>Wireshark</h3>
-<p>تحلیل و مشاهده ترافیک شبکه برای یادگیری و عیب‌یابی.</p>
-</div>
-<div class="card">
-<h3>Burp Suite</h3>
-<p>ابزاری برای بررسی امنیت برنامه‌های تحت وب در محیط مجاز.</p>
-</div>
-<div class="card">
-<h3>Metasploit</h3>
-<p>چارچوبی برای آموزش و آزمایش امنیت در محیط کنترل‌شده.</p>
-</div>
-</div>
+<main class="container">
+
+<section class="section" id="dashboard">
+ <h2 class="title">📊 داشبورد آموزشی</h2>
+ <div class="grid">
+  <div class="card">
+   <p>تعداد دوره‌ها</p>
+   <div class="stat">۴</div>
+  </div>
+  <div class="card">
+   <p>درس‌های تکمیل‌شده</p>
+   <div class="stat" id="completedCount">۰</div>
+  </div>
+  <div class="card">
+   <p>درصد پیشرفت</p>
+   <div class="stat" id="percent">۰٪</div>
+  </div>
+ </div>
+ <div class="card" style="margin-top:15px">
+  <p>پیشرفت کلی یادگیری</p>
+  <div class="progress"><div id="progressBar"></div></div>
+  <p class="small" id="progressText">هنوز درسی تکمیل نشده است.</p>
+ </div>
 </section>
 
-<section id="terminal">
-<h2>اولین دستورات ترمینال</h2>
-<div class="terminal">
-<code>whoami</code>
-<code>pwd</code>
-<code>ls</code>
-<code>uname -a</code>
-<button class="copy" onclick="copyCommands()">کپی دستورات</button>
-</div>
+<section class="section" id="courses">
+ <h2 class="title">📚 کتابخانه آموزشی</h2>
+ <input class="search" id="search" placeholder="جست‌وجوی درس، دوره یا موضوع...">
+
+ <div class="grid" id="courseGrid">
+  <div class="card searchable">
+   <h3>🐧 کالی لینوکس</h3>
+   <p>آشنایی با محیط، نصب، ترمینال و مدیریت سیستم‌عامل.</p>
+   <button class="btn" onclick="showLessons('linux')">مشاهده درس‌ها</button>
+  </div>
+  <div class="card searchable">
+   <h3>🌐 شبکه</h3>
+   <p>مفاهیم IP، DNS، پورت‌ها و پروتکل‌های شبکه.</p>
+   <button class="btn" onclick="showLessons('network')">مشاهده درس‌ها</button>
+  </div>
+  <div class="card searchable">
+   <h3>🔐 امنیت سایبری</h3>
+   <p>اصول امنیت، آسیب‌پذیری و روش‌های دفاع.</p>
+   <button class="btn" onclick="showLessons('security')">مشاهده درس‌ها</button>
+  </div>
+  <div class="card searchable">
+   <h3>🧪 آزمایشگاه</h3>
+   <p>تمرین عملی در محیط‌های آزمایشی و مجاز.</p>
+   <button class="btn" onclick="showLessons('lab')">مشاهده درس‌ها</button>
+  </div>
+ </div>
 </section>
 
-<section id="about">
-<h2>درباره آکادمی</h2>
-<div class="about">
-<p>
-هدف ما آموزش ساده و کاربردی لینوکس، شبکه و امنیت سایبری است.
-یادگیری از پایه آغاز می‌شود و با تمرین‌های عملی در محیط‌های مجاز ادامه پیدا می‌کند.
-</p>
-</div>
+<section class="section hidden" id="lessonArea">
+ <h2 class="title" id="lessonTitle">درس‌ها</h2>
+ <div class="lesson-list" id="lessonList"></div>
+ <button class="btn secondary" onclick="closeLessons()">بازگشت به دوره‌ها</button>
 </section>
+
+<section class="section" id="tools">
+ <h2 class="title">🛠️ ابزارهای امنیتی</h2>
+ <div class="grid">
+  <div class="card searchable">
+   <h3>Nmap</h3>
+   <p>شناسایی میزبان‌ها و بررسی پورت‌های شبکه در محدوده مجاز.</p>
+  </div>
+  <div class="card searchable">
+   <h3>Wireshark</h3>
+   <p>مشاهده و تحلیل بسته‌های اطلاعاتی شبکه.</p>
+  </div>
+  <div class="card searchable">
+   <h3>Burp Suite</h3>
+   <p>بررسی امنیت برنامه‌های تحت وب در محیط آزمایشگاهی.</p>
+  </div>
+  <div class="card searchable">
+   <h3>Metasploit</h3>
+   <p>چارچوب آزمایش و ارزیابی امنیت سیستم‌ها.</p>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="terminal">
+ <h2 class="title">⌨️ آزمایشگاه دستورات لینوکس</h2>
+ <p class="small">برای آشنایی با دستورات پایه، آن‌ها را کپی و در ترمینال سیستم خود اجرا کن.</p>
+ <div class="terminal">
+  <div class="command"><code>whoami</code><button class="copy" onclick="copyText('whoami')">کپی</button></div>
+  <div class="command"><code>pwd</code><button class="copy" onclick="copyText('pwd')">کپی</button></div>
+  <div class="command"><code>ls -la</code><button class="copy" onclick="copyText('ls -la')">کپی</button></div>
+  <div class="command"><code>uname -a</code><button class="copy" onclick="copyText('uname -a')">کپی</button></div>
+  <div class="command"><code>ip addr</code><button class="copy" onclick="copyText('ip addr')">کپی</button></div>
+  <div class="command"><code>sudo apt update</code><button class="copy" onclick="copyText('sudo apt update')">کپی</button></div>
+ </div>
+</section>
+
+<section class="section" id="quiz">
+ <h2 class="title">🧠 آزمون دانش لینوکس</h2>
+ <div class="card">
+  <p id="question">دستور مشاهده مسیر فعلی در لینوکس کدام است؟</p>
+  <div id="options"></div>
+  <div id="quizResult"></div>
+  <button class="btn" id="nextQuiz" onclick="nextQuestion()">سؤال بعدی</button>
+ </div>
+</section>
+
+<section class="section" id="about">
+ <h2 class="title">درباره آکادمی</h2>
+ <div class="card about">
+  <p style="line-height:2.2;color:var(--muted)">
+   آکادمی کالی لینوکس یک پروژه آموزشی برای یادگیری لینوکس،
+   شبکه و امنیت سایبری است. هدف ما یادگیری مفاهیم از پایه،
+   همراه با تمرین و استفاده مسئولانه از ابزارهای امنیتی است.
+  </p>
+  <p class="small">این وب‌سایت آموزشی است و تمرین‌های امنیتی باید فقط روی سیستم‌ها و شبکه‌های دارای مجوز انجام شوند.</p>
+ </div>
+</section>
+
+</main>
 
 <footer>
-<p>ساخته شده توسط Radin ❤️</p>
-<p>آکادمی کالی لینوکس | 2026</p>
+ <strong style="color:var(--green)">🐉 KALI LINUX ACADEMY</strong>
+ <p>ساخته شده توسط Radin ❤️</p>
+ <p>نسخه آموزشی ۲۰۲۶</p>
 </footer>
 
 <script>
-function copyCommands(){
-const commands="whoami\npwd\nls\nuname -a";
-navigator.clipboard.writeText(commands)
-.then(()=>alert("دستورات کپی شدند!"))
-.catch(()=>alert("کپی خودکار در این مرورگر در دسترس نیست."));
+const lessons={
+ linux:[
+  "آشنایی با Kali Linux",
+  "محیط دسکتاپ و ترمینال",
+  "ساختار فایل‌ها و پوشه‌ها",
+  "مدیریت بسته‌ها در لینوکس"
+ ],
+ network:[
+  "آشنایی با IP Address",
+  "مفهوم DNS",
+  "پورت‌ها و پروتکل‌ها",
+  "مدل TCP/IP"
+ ],
+ security:[
+  "مفاهیم پایه امنیت",
+  "احراز هویت و رمز عبور",
+  "فایروال چیست؟",
+  "آشنایی با آسیب‌پذیری‌ها"
+ ],
+ lab:[
+  "آشنایی با محیط آزمایشگاهی",
+  "بررسی سیستم شخصی",
+  "تمرین دستورات پایه",
+  "تحلیل ترافیک آزمایشی"
+ ]
+};
+
+let completed=JSON.parse(localStorage.getItem("kaliCompleted")||"[]");
+
+function updateProgress(){
+ const total=Object.values(lessons).flat().length;
+ const count=completed.length;
+ const percent=Math.round(count/total*100);
+ document.getElementById("completedCount").textContent=count;
+ document.getElementById("percent").textContent=percent+"٪";
+ document.getElementById("progressBar").style.width=percent+"%";
+ document.getElementById("progressText").textContent=
+ count===total?"تبریک! تمام درس‌ها تکمیل شدند.":count+" درس از "+total+" درس تکمیل شده است.";
 }
+
+function showLessons(type){
+ const names={linux:"🐧 آموزش کالی لینوکس",network:"🌐 آموزش شبکه",security:"🔐 آموزش امنیت",lab:"🧪 آزمایشگاه عملی"};
+ document.getElementById("lessonTitle").textContent=names[type];
+ const list=document.getElementById("lessonList");
+ list.innerHTML="";
+ lessons[type].forEach((lesson)=>{
+  const done=completed.includes(lesson);
+  const item=document.createElement("div");
+  item.className="lesson";
+  const name=document.createElement("strong");
+  name.textContent=lesson;
+  const button=document.createElement("button");
+  button.className="btn";
+  button.textContent=done?"✓ تکمیل شده":"علامت‌گذاری به‌عنوان تکمیل";
+  button.disabled=done;
+  button.onclick=()=>{
+   completed.push(lesson);
+   localStorage.setItem("kaliCompleted",JSON.stringify(completed));
+   showLessons(type);
+   updateProgress();
+  };
+  item.append(name,button);
+  list.appendChild(item);
+ });
+ document.getElementById("lessonArea").classList.remove("hidden");
+ document.getElementById("lessonArea").scrollIntoView();
+}
+function closeLessons(){
+ document.getElementById("lessonArea").classList.add("hidden");
+ document.getElementById("courses").scrollIntoView();
+}
+function copyText(text){
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(text).then(()=>alert("دستور کپی شد: "+text))
+  .catch(()=>fallbackCopy(text));
+ }else fallbackCopy(text);
+}
+function fallbackCopy(text){
+ const area=document.createElement("textarea");
+ area.value=text;
+ document.body.appendChild(area);
+ area.select();
+ try{document.execCommand("copy");alert("دستور کپی شد: "+text)}
+ catch(e){alert("کپی خودکار انجام نشد: "+text)}
+ area.remove();
+}
+
+document.getElementById("search").addEventListener("input",function(){
+ const query=this.value.trim().toLowerCase();
+ document.querySelectorAll(".searchable").forEach(card=>{
+  card.classList.toggle("hidden",!card.textContent.toLowerCase().includes(query));
+ });
+});
+
+const questions=[
+ {q:"دستور مشاهده مسیر فعلی در لینوکس چیست؟",a:["ls","pwd","whoami","cd"],correct:1},
+ {q:"برای نمایش فایل‌های یک پوشه از چه دستوری استفاده می‌کنیم؟",a:["ls","pwd","mkdir","clear"],correct:0},
+ {q:"کدام ابزار برای تحلیل ترافیک شبکه استفاده می‌شود؟",a:["Nmap","Wireshark","Burp Suite","Git"],correct:1},
+ {q:"DNS چه کاری انجام می‌دهد؟",a:["مدیریت فایل","ترجمه نام دامنه به IP","خاموش کردن سیستم","ساخت پوشه"],correct:1},
+ {q:"برای مشاهده نام کاربر فعلی چه دستوری داریم؟",a:["whoami","pwd","ip addr","uname"],correct:0}
+];
+
+let qIndex=0,score=0,answered=false;
+
+function renderQuestion(){
+ const q=questions[qIndex];
+ document.getElementById("question").textContent=(qIndex+1)+". "+q.q;
+ document.getElementById("quizResult").textContent="";
+ document.getElementById("nextQuiz").textContent=qIndex===questions.length-1?"مشاهده نتیجه":"سؤال بعدی";
+ const options=document.getElementById("options");
+ options.innerHTML="";
+ answered=false;
+ q.a.forEach((answer,i)=>{
+  const btn=document.createElement("button");
+  btn.className="quiz-option";
+  btn.textContent=answer;
+  btn.onclick=()=>checkAnswer(i,btn);
+  options.appendChild(btn);
+ });
+}
+function checkAnswer(i,btn){
+ if(answered)return;
+ answered=true;
+ const q=questions[qIndex];
+ const buttons=document.querySelectorAll(".quiz-option");
+ buttons.forEach((b,index)=>{
+  b.disabled=true;
+  if(index===q.correct)b.style.borderColor="#00e5a0";
+ });
+ if(i===q.correct){
+  score++;
+  document.getElementById("quizResult").textContent="آفرین! پاسخ درست بود.";
+ }else{
+  document.getElementById("quizResult").textContent="پاسخ درست: "+q.a[q.correct];
+ }
+}
+function nextQuestion(){
+ if(!answered){
+  document.getElementById("quizResult").textContent="ابتدا یک پاسخ انتخاب کن.";
+  return;
+ }
+ if(qIndex===questions.length-1){
+  document.getElementById("question").textContent="آزمون تمام شد!";
+  document.getElementById("options").innerHTML="";
+  document.getElementById("quizResult").textContent="امتیاز شما: "+score+" از "+questions.length;
+  document.getElementById("nextQuiz").textContent="شروع دوباره";
+  document.getElementById("nextQuiz").onclick=()=>{
+   qIndex=0;score=0;
+   document.getElementById("nextQuiz").onclick=nextQuestion;
+   renderQuestion();
+  };
+ }else{
+  qIndex++;
+  renderQuestion();
+ }
+}
+
+updateProgress();
+renderQuestion();
 </script>
 
 </body>
