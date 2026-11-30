@@ -2,215 +2,135 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>آکادمی کالی لینوکس | آموزش امنیت سایبری</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>آکادمی کالی لینوکس</title>
 
-    <style>
-        * {
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            margin: 0;
-            font-family: Tahoma, sans-serif;
-            background: #080e18;
-            color: white;
-        }
-
-        header {
-            background: #101c2b;
-            padding: 25px;
-            text-align: center;
-            border-bottom: 2px solid #00e5a0;
-        }
-
-        header h1 {
-            color: #00e5a0;
-            font-size: 30px;
-        }
-
-        nav {
-            background: #142438;
-            padding: 18px;
-            text-align: center;
-            position: sticky;
-            top: 0;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin: 12px;
-            font-size: 14px;
-        }
-
-        nav a:hover {
-            color: #00e5a0;
-        }
-
-        .hero {
-            text-align: center;
-            padding: 90px 20px;
-            background: linear-gradient(135deg, #080e18, #123047);
-        }
-
-        .hero h2 {
-            color: #00e5a0;
-            font-size: 32px;
-        }
-
-        .hero p {
-            color: #bdc9d6;
-            line-height: 2.2;
-        }
-
-        button {
-            background: #00e5a0;
-            color: #080e18;
-            border: none;
-            padding: 14px 28px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 16px;
-            font-weight: bold;
-        }
-
-        button:hover {
-            background: #00bd85;
-        }
-
-        .section-title {
-            text-align: center;
-            color: #00e5a0;
-            margin-top: 55px;
-        }
-
-        .cards {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 20px;
-            padding: 30px;
-        }
-
-        .card {
-            background: #142438;
-            padding: 25px;
-            width: 260px;
-            border-radius: 12px;
-            text-align: center;
-            border: 1px solid #25445b;
-            transition: 0.3s;
-        }
-
-        .card:hover {
-            transform: translateY(-7px);
-            border-color: #00e5a0;
-        }
-
-        .card h3 {
-            color: #00e5a0;
-        }
-
-        .about {
-            text-align: center;
-            padding: 40px 20px;
-            color: #bdc9d6;
-            line-height: 2.2;
-        }
-
-        footer {
-            background: #101c2b;
-            text-align: center;
-            padding: 25px;
-            color: #9aabba;
-            border-top: 1px solid #25445b;
-        }
-
-        @media (max-width: 600px) {
-            nav a {
-                display: inline-block;
-                margin: 8px;
-            }
-
-            .hero h2 {
-                font-size: 25px;
-            }
-        }
-    </style>
+<style>
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:#080d14;color:#e8f0f5;font-family:Tahoma,sans-serif}
+header{background:#101a25;padding:22px 8%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;border-bottom:1px solid #00e5a0}
+.logo{color:#00e5a0;font-size:23px;font-weight:bold}
+nav a{color:white;text-decoration:none;margin:10px;font-size:14px}
+nav a:hover{color:#00e5a0}
+.hero{text-align:center;padding:85px 20px;background:radial-gradient(circle at center,#15352e,#080d14 70%)}
+.hero h1{font-size:36px;color:#00e5a0}
+.hero p{line-height:2;color:#bdc9d6}
+.btn{display:inline-block;background:#00e5a0;color:#06120e;padding:14px 25px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:15px}
+section{padding:45px 7%}
+h2{text-align:center;color:#00e5a0;margin-bottom:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:#111e2b;border:1px solid #263d4c;border-radius:12px;padding:24px;transition:.3s}
+.card:hover{transform:translateY(-5px);border-color:#00e5a0}
+.card h3{color:#00e5a0}
+.card p{color:#bdc9d6;line-height:2;font-size:14px}
+.terminal{background:#050a0e;border:1px solid #00e5a0;border-radius:12px;padding:22px;max-width:750px;margin:auto;direction:ltr;text-align:left}
+.terminal code{color:#00e5a0;display:block;padding:12px 0;overflow-wrap:anywhere}
+.copy{background:#00e5a0;border:0;padding:9px 16px;border-radius:6px;cursor:pointer}
+.about{text-align:center;line-height:2.2;color:#bdc9d6;max-width:800px;margin:auto}
+footer{text-align:center;background:#101a25;padding:30px;color:#9aabba;border-top:1px solid #263d4c}
+@media(max-width:600px){header{justify-content:center;gap:15px}.hero h1{font-size:27px}nav{text-align:center}}
+</style>
 </head>
 
 <body>
 
 <header>
-    <h1>🐉 آکادمی کالی لینوکس</h1>
-    <p>دروازه ورود به دنیای امنیت سایبری</p>
+<div class="logo">🐉 آکادمی کالی لینوکس</div>
+<nav>
+<a href="#">خانه</a>
+<a href="#courses">آموزش‌ها</a>
+<a href="#tools">ابزارها</a>
+<a href="#terminal">ترمینال</a>
+<a href="#about">درباره ما</a>
+</nav>
 </header>
 
-<nav>
-    <a href="#">خانه</a>
-    <a href="#about">درباره ما</a>
-    <a href="#courses">آموزش‌ها</a>
-    <a href="#contact">ارتباط</a>
-</nav>
+<div class="hero">
+<h1>به دنیای امنیت سایبری خوش آمدید</h1>
+<p>از یادگیری لینوکس تا شناخت شبکه و امنیت سایبری<br>
+مسیر یادگیری خودت را از اینجا شروع کن.</p>
+<a class="btn" href="#courses">شروع یادگیری ←</a>
+</div>
 
-<section class="hero">
-    <h2>به دنیای امنیت خوش آمدید!</h2>
-
-    <p>
-        لینوکس، شبکه و امنیت سایبری را
-        از پایه تا پیشرفته یاد بگیرید.
-    </p>
-
-    <button onclick="document.getElementById('courses').scrollIntoView()">
-        شروع یادگیری
-    </button>
+<section id="courses">
+<h2>مسیرهای آموزشی</h2>
+<div class="grid">
+<div class="card">
+<h3>🐧 کالی لینوکس</h3>
+<p>آشنایی با سیستم‌عامل Kali Linux، محیط کار و دستورات پایه.</p>
+</div>
+<div class="card">
+<h3>🌐 شبکه</h3>
+<p>یادگیری IP، DNS، پورت‌ها و مفاهیم ارتباطات شبکه.</p>
+</div>
+<div class="card">
+<h3>🔐 امنیت سایبری</h3>
+<p>شناخت آسیب‌پذیری‌ها، اصول دفاع و امنیت سیستم‌ها.</p>
+</div>
+<div class="card">
+<h3>🧪 آزمایشگاه عملی</h3>
+<p>تمرین ابزارها در محیط‌های آزمایشی و مجاز.</p>
+</div>
+</div>
 </section>
 
-<h2 class="section-title" id="courses">مسیرهای آموزشی</h2>
-
-<section class="cards">
-
-    <div class="card">
-        <h3>🐧 کالی لینوکس</h3>
-        <p>آشنایی با سیستم‌عامل کالی و دستورات ترمینال</p>
-    </div>
-
-    <div class="card">
-        <h3>🌐 شبکه</h3>
-        <p>یادگیری IP، DNS و پروتکل‌های شبکه</p>
-    </div>
-
-    <div class="card">
-        <h3>🔐 امنیت سایبری</h3>
-        <p>آشنایی با مفاهیم و ابزارهای امنیت</p>
-    </div>
-
-    <div class="card">
-        <h3>🧪 آزمایشگاه عملی</h3>
-        <p>تمرین در محیط‌های قانونی و آزمایشگاهی</p>
-    </div>
-
+<section id="tools">
+<h2>ابزارهای معروف امنیتی</h2>
+<div class="grid">
+<div class="card">
+<h3>Nmap</h3>
+<p>ابزاری برای شناسایی میزبان‌ها و بررسی پورت‌های شبکه.</p>
+</div>
+<div class="card">
+<h3>Wireshark</h3>
+<p>تحلیل و مشاهده ترافیک شبکه برای یادگیری و عیب‌یابی.</p>
+</div>
+<div class="card">
+<h3>Burp Suite</h3>
+<p>ابزاری برای بررسی امنیت برنامه‌های تحت وب در محیط مجاز.</p>
+</div>
+<div class="card">
+<h3>Metasploit</h3>
+<p>چارچوبی برای آموزش و آزمایش امنیت در محیط کنترل‌شده.</p>
+</div>
+</div>
 </section>
 
-<h2 class="section-title" id="about">درباره آکادمی</h2>
-
-<section class="about">
-    <p>
-        هدف این آکادمی، آموزش رایگان و ساده مفاهیم
-        لینوکس، شبکه و امنیت سایبری است.
-        <br>
-        تمام تمرین‌های عملی باید در محیط‌های مجاز
-        و آزمایشگاهی انجام شوند.
-    </p>
+<section id="terminal">
+<h2>اولین دستورات ترمینال</h2>
+<div class="terminal">
+<code>whoami</code>
+<code>pwd</code>
+<code>ls</code>
+<code>uname -a</code>
+<button class="copy" onclick="copyCommands()">کپی دستورات</button>
+</div>
 </section>
 
-<footer id="contact">
-    <p>اولین پروژه وب من ❤️ | ساخته شده توسط Radin</p>
-    <p>© تمامی حقوق محفوظ است.</p>
+<section id="about">
+<h2>درباره آکادمی</h2>
+<div class="about">
+<p>
+هدف ما آموزش ساده و کاربردی لینوکس، شبکه و امنیت سایبری است.
+یادگیری از پایه آغاز می‌شود و با تمرین‌های عملی در محیط‌های مجاز ادامه پیدا می‌کند.
+</p>
+</div>
+</section>
+
+<footer>
+<p>ساخته شده توسط Radin ❤️</p>
+<p>آکادمی کالی لینوکس | 2026</p>
 </footer>
+
+<script>
+function copyCommands(){
+const commands="whoami\npwd\nls\nuname -a";
+navigator.clipboard.writeText(commands)
+.then(()=>alert("دستورات کپی شدند!"))
+.catch(()=>alert("کپی خودکار در این مرورگر در دسترس نیست."));
+}
+</script>
 
 </body>
 </html>
